@@ -96,3 +96,90 @@
     fw.addEventListener('mouseleave', function(){ fi.style.transform = ''; });
   }
 })();
+
+/* Enquiry form: WhatsApp and Book Service buttons open a short form,
+   then hand the details to WhatsApp as a ready-made message. */
+(function(){
+  var NUM = '923128605068';
+  var SERVICES = [
+    ['AC repair or service','ac'], ['AC installation','ac'], ['Gas refill','ac'],
+    ['Refrigerator repair','ac'], ['Electrical work','el'], ['Plumbing','pl'],
+    ['Solar 3kW quotation','so'], ['Solar 5kW quotation','so'], ['Solar 10kW quotation','so'],
+    ['Something else','']
+  ];
+  function guess(){
+    var p = location.pathname.toLowerCase();
+    if (/solar/.test(p)) return 'so';
+    if (/plumb|geyser/.test(p)) return 'pl';
+    if (/electric|wiring/.test(p)) return 'el';
+    if (/ac-|refrigerator|air-con/.test(p)) return 'ac';
+    return '';
+  }
+  var modal, form, openerFocus;
+  function build(){
+    var opts = '<option value="">Choose a service</option>' + SERVICES.map(function(s){
+      return '<option value="'+s[0]+'" data-k="'+s[1]+'">'+s[0]+'</option>'; }).join('');
+    modal = document.createElement('div');
+    modal.className = 'enq'; modal.hidden = true;
+    modal.innerHTML =
+      '<div class="enq-bg" data-close></div>' +
+      '<div class="enq-box" role="dialog" aria-modal="true" aria-labelledby="enq-t">' +
+      '<button type="button" class="enq-x" data-close aria-label="Close">&times;</button>' +
+      '<h2 id="enq-t">Tell us what you need</h2>' +
+      '<p class="enq-sub">Fill this in and we will message you back on WhatsApp.</p>' +
+      '<form novalidate>' +
+      '<label>Your name<input name="name" type="text" autocomplete="name" required placeholder="e.g. Ahmed"></label>' +
+      '<label>Phone or WhatsApp number<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="03xx xxxxxxx"></label>' +
+      '<label>Service you need<select name="service" required>'+opts+'</select></label>' +
+      '<label>Area and message <span class="enq-opt">(optional)</span><textarea name="msg" rows="3" placeholder="Area, what is wrong, best time to call"></textarea></label>' +
+      '<p class="enq-err" role="alert" hidden></p>' +
+      '<button type="submit" class="cta big wa enq-go">Send on WhatsApp</button>' +
+      '<p class="enq-note">WhatsApp will open with your details filled in. Press Send there and we reply.</p>' +
+      '</form></div>';
+    document.body.appendChild(modal);
+    form = modal.querySelector('form');
+    modal.addEventListener('click', function(e){ if (e.target.hasAttribute('data-close')) close(); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) close(); });
+    form.addEventListener('submit', submit);
+  }
+  function open(pref){
+    if (!modal) build();
+    var sel = form.elements.service, k = pref || guess();
+    if (k) for (var i=0;i<sel.options.length;i++){ if (sel.options[i].getAttribute('data-k') === k){ sel.selectedIndex = i; break; } }
+    modal.querySelector('.enq-err').hidden = true;
+    modal.hidden = false; document.documentElement.classList.add('enq-open');
+    openerFocus = document.activeElement;
+    setTimeout(function(){ form.elements.name.focus(); }, 30);
+  }
+  function close(){
+    modal.hidden = true; document.documentElement.classList.remove('enq-open');
+    if (openerFocus && openerFocus.focus) openerFocus.focus();
+  }
+  function submit(e){
+    e.preventDefault();
+    var f = form.elements, err = form.querySelector('.enq-err');
+    var name = f.name.value.trim(), phone = f.phone.value.replace(/[^\d+]/g,''), svc = f.service.value, msg = f.msg.value.trim();
+    var digits = phone.replace(/\D/g,'');
+    var bad = !name ? 'Please enter your name.' :
+              (digits.length < 10 || digits.length > 13) ? 'Please enter a valid phone number.' :
+              !svc ? 'Please choose a service.' : '';
+    if (bad){ err.textContent = bad; err.hidden = false; return; }
+    err.hidden = true;
+    var text = 'Hi Fyne Serve, new enquiry from the website.\n' +
+      'Name: ' + name + '\nPhone: ' + phone + '\nService: ' + svc +
+      (msg ? '\nMessage: ' + msg : '') + '\nPage: ' + location.pathname;
+    var url = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(text);
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) location.href = url;
+    close(); form.reset();
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var isWa = href.indexOf('https://wa.me/' + NUM) === 0;
+    var isBook = href.indexOf('tel:') === 0 && /book service/i.test(a.textContent);
+    if (!isWa && !isBook) return;
+    e.preventDefault(); open(a.getAttribute('data-service') || '');
+  });
+})();

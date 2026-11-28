@@ -433,3 +433,21 @@ table.ptable{width:100%;border-collapse:collapse;min-width:520px}
 .svc-img.ico{aspect-ratio:21/8}
 .svc-img.ico svg{width:84px;height:84px}
 @media(max-width:600px){.svc-img.ico{aspect-ratio:16/7}}
+/* enquiry form */
+.enq{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px}
+.enq[hidden]{display:none}
+.enq-bg{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+.enq-box{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;background:var(--dark);border:1px solid #2a2a2a;border-radius:20px;padding:28px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.enq-box h2{font-size:1.4rem;margin:0 28px 4px 0;color:#fff}
+.enq-sub{color:#a5a5a5;font-size:.92rem;margin:0 0 16px}
+.enq-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:transparent;color:#bbb;font-size:28px;cursor:pointer;border-radius:50%}
+.enq-x:hover{background:#222;color:#fff}
+.enq form label{display:block;font-size:.84rem;color:#cfcfcf;margin-bottom:12px;font-weight:600}
+.enq-opt{font-weight:400;color:#8a8a8a}
+.enq input,.enq select,.enq textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;background:#0b0b0b;color:#fff;border:1px solid #333;border-radius:12px;font:inherit;font-size:16px;font-weight:400}
+.enq input:focus,.enq select:focus,.enq textarea:focus{outline:2px solid var(--brand-hi);outline-offset:1px;border-color:transparent}
+.enq textarea{resize:vertical;min-height:84px}
+.enq-err{color:#ff8a8a;font-size:.88rem;margin:0 0 10px}
+.enq-go{width:100%;justify-content:center;border:0;cursor:pointer}
+.enq-note{color:#8a8a8a;font-size:.78rem;margin:10px 0 0;text-align:center}
+html.enq-open{overflow:hidden}
