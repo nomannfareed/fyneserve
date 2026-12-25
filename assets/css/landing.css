@@ -26,6 +26,13 @@
 .lp-tile:hover{background:#1f1f1f}
 .lp-tile svg{width:34px;height:34px;color:#d060b8}
 .lp-note{font-size:14px;color:#aaa;margin:16px 0 0}
+.lp-visit{display:flex;flex-direction:column;gap:4px;margin:18px 0 0;max-width:440px;padding:14px 18px;border-radius:14px;background:rgba(208,96,184,.12);border:1px solid rgba(208,96,184,.5)}
+.lp-visit b{font-family:var(--heading);font-weight:800;font-size:22px;line-height:1.15;color:#fff}
+.lp-visit span{font-size:15px;line-height:1.45;color:#e0e0e0}
+.lp-price{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lp-price>div{background:#141414;border-radius:18px;padding:22px 20px}
+.lp-price b{display:block;font-family:var(--heading);font-weight:800;font-size:25px;line-height:1.15;color:#fff;margin-bottom:8px}
+.lp-price span{display:block;font-size:15px;line-height:1.5;color:#c4c4c4}
 .lp .faq{padding:64px 0 0;background:none}
 .lp .faq .faq-list{max-width:none;margin:0}
 .lp-more{padding:28px 0 64px}
@@ -45,6 +52,11 @@
 .lp-facts span{font-size:12.5px;line-height:1.35;display:block;margin-top:2px}
 .lp-sec,.lp .faq{padding-top:44px}
 .lp-tiles{grid-template-columns:1fr 1fr;gap:10px}
+.lp-visit{margin-top:14px;max-width:none}
+.lp-visit b{font-size:20px}
+.lp-price{grid-template-columns:1fr;gap:10px}
+.lp-price>div{padding:18px 16px}
+.lp-price b{font-size:22px}
 .lp-tile{padding:18px 16px;font-size:16px;gap:14px}
 .wa-float{display:none}
 .ft{padding-bottom:96px}
