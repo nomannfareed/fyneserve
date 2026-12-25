@@ -1,4 +1,4 @@
-/* Fyne Serve — shared site script */
+/* Fyne Serve - shared site script */
 (function(){
   'use strict';
 
@@ -76,9 +76,9 @@
         set('wcI', IC[info[1]]);
         var tip = document.getElementById('wcTip');
         if(tip){
-          if(t >= 32){ tip.className='ww-tip hot'; tip.innerHTML='<strong>'+t+'&deg;C</strong> &mdash; peak AC season. Book servicing before the queue builds.'; }
-          else if(t >= 20){ tip.className='ww-tip'; tip.innerHTML='<strong>'+t+'&deg;C</strong> &mdash; mild. Best window for AC servicing before summer.'; }
-          else { tip.className='ww-tip cold'; tip.innerHTML='<strong>'+t+'&deg;C</strong> &mdash; cold spell. Good time for heating checks, wiring and solar installs.'; }
+          if(t >= 32){ tip.className='ww-tip hot'; tip.innerHTML='<strong>'+t+'&deg;C</strong>, peak AC season. Book servicing before the queue builds.'; }
+          else if(t >= 20){ tip.className='ww-tip'; tip.innerHTML='<strong>'+t+'&deg;C</strong>, mild. Best window for AC servicing before summer.'; }
+          else { tip.className='ww-tip cold'; tip.innerHTML='<strong>'+t+'&deg;C</strong>, cold spell. Good time for heating checks, wiring and solar installs.'; }
         }
         wrap.hidden = false;
       })
@@ -182,4 +182,18 @@
     if (!isWa && !isBook) return;
     e.preventDefault(); open(a.getAttribute('data-service') || '');
   });
+})();
+
+/* ---- Google Ads conversion tracking: call and WhatsApp button clicks ---- */
+(function(){
+  var IDS={call:'AW-18628932109/3buLCLTX1tQdEI3k-7JF',wa:'AW-18628932109/EzwXCLfX1tQdEI3k-7JF'};
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a||typeof window.gtag!=='function')return;
+    var h=a.getAttribute('href')||'',k=null;
+    if(h.indexOf('tel:')===0)k='call';
+    else if(h.indexOf('wa.me')>-1||h.indexOf('api.whatsapp.com')>-1)k='wa';
+    if(!k)return;
+    try{window.gtag('event','conversion',{send_to:IDS[k],transport_type:'beacon'});}catch(_){}
+  },true);
 })();
